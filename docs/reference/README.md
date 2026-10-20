@@ -13,7 +13,7 @@ slides/                         source PPTX (ignored) + extracted slide text
 ## On the `summary.md` files
 
 The summaries are **not written prose**. They are produced by a regex
-heuristic in [`tooling/doc-extraction/`](../tooling/doc-extraction/):
+heuristic in [`src/doc-extraction/`](../src/doc-extraction/):
 paragraph regrouping, first-sentence sampling for the introduction, a ~200-word
 "key concepts" blurb from the longest paragraphs, and regex extraction of
 formulas, R functions, packages, figures and tables. Expect them to be
@@ -23,9 +23,9 @@ the reliable artifact.
 Regenerate:
 
 ```sh
-python tooling/doc-extraction/summarize_pdfs.py            # whole corpus
-python tooling/doc-extraction/summarize_pdfs.py reference  # one tree
-python tooling/doc-extraction/verify_summaries.py          # sanity check
+python src/doc-extraction/summarize_pdfs.py            # whole corpus
+python src/doc-extraction/summarize_pdfs.py reference  # one tree
+python src/doc-extraction/verify_summaries.py          # sanity check
 ```
 
 ## Why the sources are not committed
