@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Extract text from all PDFs in docs/ and generate organized raw text + summaries.
+Extract text from all PDFs in reference/books/ and generate organized raw text
+and summaries.
 
 For each PDF:
-  - Creates a sanitized subdirectory under docs/
+  - Creates a sanitized subdirectory beside the reference tree
   - Saves raw.txt (full text)
-  - Saves summary.md (AI-style summary) if raw text > 10KB
+  - Saves summary.md (heuristic summary) if raw text > 10KB
 """
 
 import os
