@@ -35,8 +35,8 @@ check:
 
 ## docs — refresh the reference-tree summaries
 docs:
-	python tooling/doc-extraction/summarize_pdfs.py
-	python tooling/doc-extraction/verify_summaries.py
+	python src/doc-extraction/summarize_pdfs.py
+	python src/doc-extraction/verify_summaries.py
 
 ## clean — drop disposable artifacts (never raw data)
 clean:
