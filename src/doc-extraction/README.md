@@ -1,8 +1,19 @@
-# tooling/doc-extraction — reference-text extraction
+# src/doc-extraction — reference-text extraction
 
 Python tooling that turns the reference and archive PDFs into searchable text
-and heuristic summaries. It is not part of the R build and has no tests; treat
-its output as derived and disposable except where committed.
+and heuristic summaries. It is not part of the R build; treat its output as
+derived and disposable except where committed.
+
+It is covered by the repository's Python checks:
+
+```sh
+python -m pytest          # tests/test_doc_extraction.py, from the repo root
+python -m ruff check src  # lint
+python -m mypy src/doc-extraction
+```
+
+See [`../../tests/qa-report.md`](../../tests/qa-report.md) for the QA pass and
+its open findings.
 
 ## Scripts
 
@@ -16,10 +27,15 @@ its output as derived and disposable except where committed.
 | `tesseractocrstuff.ipynb` | Scratch notebook, kept for provenance | — |
 
 ```sh
-python tooling/doc-extraction/extract_all_pdfs.py
-python tooling/doc-extraction/summarize_pdfs.py
-python tooling/doc-extraction/verify_summaries.py
+python src/doc-extraction/extract_all_pdfs.py
+python src/doc-extraction/summarize_pdfs.py
+python src/doc-extraction/verify_summaries.py
 ```
+
+`verify_summaries.py` takes the trees to scan as arguments and exits `2` when
+there is nothing to check — a run that inspects no summary is not a pass. Until
+the reference tree is moved into place, point it at the extracted text it does
+have: `python src/doc-extraction/verify_summaries.py docs/extracted`.
 
 ## Notes
 
