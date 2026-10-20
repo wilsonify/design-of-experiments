@@ -1,0 +1,37 @@
+# Configuration for the Python QA tooling in this repository.
+#
+# R is the primary language here; this file only configures the linters and the
+# test runner that cover src/doc-extraction (see tests/qa-report.md). There is
+# no Python package to build, so there are no [build-system]/[project] tables.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# tesseractocrstuff.ipynb is provenance-only scratch (see src/doc-extraction/README.md),
+# not maintained code: lint the scripts, not the notebook.
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+# Keep this close to ruff's defaults: add pycodestyle (E), pyflakes (F) and
+# import sorting (I) explicitly so `ruff check` is meaningful, and document the
+# two deliberate deviations.
+select = ["E", "F", "I"]
+ignore = [
+  # Long lines are intentional: these scripts carry prose literals, markdown
+  # templates and regexes that are clearer unwrapped.
+  "E501",
+  # A single blank line between top-level defs is the file style throughout
+  # src/doc-extraction; enforcing E302/E305 would be pure whitespace churn.
+  "E302",
+  "E305",
+]
+
+[tool.mypy]
+files = ["src/doc-extraction"]
+python_version = "3.10"
+# Third-party extractors (pymupdf/fitz, pypdf, python-pptx) ship no stubs.
+ignore_missing_imports = true
