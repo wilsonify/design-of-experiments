@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
-"""Verify summaries are clean of license text and single-word all-caps headings."""
+"""Verify summaries are clean of license text and single-word all-caps headings.
+
+Usage:
+    python verify_summaries.py            # scan reference/ and archive/course/extracted/
+    python verify_summaries.py <dir> ...  # scan the given trees instead
+
+Exit codes: 0 clean, 1 issues found, 2 the check could not run (no target tree,
+no summary.md to inspect). A check that inspected nothing is not a pass.
+"""
 import os
 import re
 import sys
 
-sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 # Resolve the reference/archive trees from the repository root so the tooling
 # is portable and does not depend on the caller's working directory.
@@ -13,8 +22,6 @@ from doe_paths import default_targets  # noqa: E402
 
 SUMMARY_FILENAME = "summary.md"
 RAW_FILENAME = "raw.txt"
-
-TARGETS = default_targets()
 
 _LICENSE_LEAK_RE = re.compile(
     r'You must properly|You may not|commercial purposes|build upon',
@@ -25,18 +32,18 @@ _BARE_CAPS_RE = re.compile(r'^- [A-Z]{4,}$', re.MULTILINE)
 _ISBN_LINE_RE = re.compile(r'^- ISBN', re.MULTILINE | re.IGNORECASE)
 
 
-def _find_summaries():
-    """Yield (directory name, summary path) for every summary under TARGETS."""
-    for target in TARGETS:
+def _find_summaries(targets):
+    """Yield (directory name, summary path) for every summary under *targets*."""
+    for target in targets:
         for root, dirs, files in os.walk(target):
             if SUMMARY_FILENAME in files:
                 yield os.path.basename(root), os.path.join(root, SUMMARY_FILENAME)
 
 
-def collect_issues() -> list[str]:
+def collect_issues(targets) -> list[str]:
     """Return one message per summary that leaks text it should have filtered."""
     issues = []
-    for dirname, summary_path in _find_summaries():
+    for dirname, summary_path in _find_summaries(targets):
         with open(summary_path, "r", encoding="utf-8", errors="replace") as f:
             content = f.read()
 
@@ -58,10 +65,10 @@ def collect_issues() -> list[str]:
     return issues
 
 
-def print_summary_sizes() -> None:
+def print_summary_sizes(targets) -> None:
     """Print each summary's size and its ratio to the raw text it condenses."""
     print("\n=== Summary sizes ===")
-    for target in TARGETS:
+    for target in targets:
         for root, dirs, files in os.walk(target):
             if SUMMARY_FILENAME not in files:
                 continue
@@ -74,17 +81,41 @@ def print_summary_sizes() -> None:
                   f"sum={size:>6,}  ratio={ratio:.1f}%")
 
 
-def main() -> None:
-    issues = collect_issues()
+def main(argv=None) -> int:
+    """Run the checks; returns the process exit code."""
+    targets = list(argv) if argv else default_targets()
+
+    missing = [t for t in targets if not os.path.isdir(t)]
+    if missing:
+        print("ERROR: target directory does not exist: " + ", ".join(missing),
+              file=sys.stderr)
+        return 2
+    if not targets:
+        print("ERROR: no source tree to scan (expected reference/ and "
+              "archive/course/extracted/); pass one explicitly, e.g. "
+              "python verify_summaries.py docs/extracted",
+              file=sys.stderr)
+        return 2
+
+    summaries = list(_find_summaries(targets))
+    if not summaries:
+        print("ERROR: no summary.md found under "
+              + ", ".join(targets) + " — nothing was verified",
+              file=sys.stderr)
+        return 2
+
+    issues = collect_issues(targets)
     if issues:
         print("ISSUES FOUND:")
         for issue in issues:
             print(f"  - {issue}")
     else:
-        print("ALL CLEAN: No license leaks, no bare all-caps headings, no ISBN lines in summaries.")
+        print(f"ALL CLEAN: {len(summaries)} summaries checked — no license leaks, "
+              "no bare all-caps headings, no ISBN lines.")
 
-    print_summary_sizes()
+    print_summary_sizes(targets)
+    return 1 if issues else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv[1:]))
