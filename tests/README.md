@@ -2,11 +2,16 @@
 
 ```sh
 Rscript tests/checks.R      # or: make check
+python -m pytest            # the Python tooling checks
 ```
 
-Plain R, no test framework: the checks are about artifact reproducibility, not
-about a package API. Failures print a labelled reason and the script exits
-non-zero.
+`checks.R` is plain R, no test framework: the checks are about artifact
+reproducibility, not about a package API. Failures print a labelled reason and
+the script exits non-zero.
+
+The Python checks in `test_doc_extraction.py` cover `src/doc-extraction/` and
+run under pytest; `make check` does not invoke them, so run `python -m pytest`
+separately. See [`qa-report.md`](qa-report.md) for the latest QA pass.
 
 | Check | Why it exists |
 |-------|---------------|
@@ -21,9 +26,11 @@ non-zero.
 * **Rendering the report.** `make report` needs pandoc and a LaTeX toolchain; CI
   runs it in a separate job so the fast checks stay fast.
 * **`archive/`.** Retired coursework is not built or tested — it is a record.
-* **The reference-tree summaries.** `tooling/doc-extraction/verify_summaries.py`
+* **The reference-tree summaries.** `src/doc-extraction/verify_summaries.py`
   is a Python sanity check, not part of `make check`; the summaries are derived,
-  not authoritative.
+  not authoritative. It needs explicit tree arguments, because the `reference/`
+  and `archive/` trees it defaults to do not exist in this checkout (see finding
+  F1 in [`qa-report.md`](qa-report.md)).
 * **Numerical agreement with the book.** The examples are transcriptions of
   printed code; asserting the book's own ANOVA tables would be a larger
   undertaking and is not attempted here.
