@@ -1,6 +1,6 @@
 # desirability.R — the experiment's computed results.
 #
-#   Rscript experiments/semester-project/scripts/desirability.R   (or: make figures)
+#   Rscript src/semester-project/scripts/desirability.R   (or: make figures)
 #
 # Before this script existed, the two figures the report displays were committed
 # PNGs with no code in the repository behind them, and the operating point quoted
@@ -26,7 +26,7 @@ library(desirability)
 SEED <- 5309
 set_design_seed(SEED)
 
-results_dir <- repo_path("experiments", "semester-project", "results")
+results_dir <- repo_path("src", "semester-project", "results")
 if (!dir.exists(results_dir)) dir.create(results_dir, recursive = TRUE)
 
 # rsm names coefficients after the expanded terms. Look each one up by name, with
