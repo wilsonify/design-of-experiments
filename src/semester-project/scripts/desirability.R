@@ -77,8 +77,8 @@ d_sensitivity <- dMin(0, max_sensitivity)
 grid <- seq(-region, region, length.out = 401)
 grid_2d <- expand.grid(x1 = grid, x2 = grid)
 grid_2d$yhat <- predict_y(grid_2d$x1, grid_2d$x2)
-grid_2d$d_target <- as.numeric(d_target(grid_2d$yhat))
-grid_2d$d_sensitivity <- as.numeric(d_sensitivity(abs(slope_x1(grid_2d$x2))))
+grid_2d$d_target <- as.numeric(predict(d_target, grid_2d$yhat))
+grid_2d$d_sensitivity <- as.numeric(predict(d_sensitivity, abs(slope_x1(grid_2d$x2))))
 grid_2d$D <- sqrt(grid_2d$d_target * grid_2d$d_sensitivity)
 
 best <- grid_2d[which.max(grid_2d$D), , drop = FALSE]
@@ -149,8 +149,8 @@ attained <- function(x2v) {
   if (all(ends > target)) min(ends) else max(ends)
 }
 y_curve <- vapply(x2_axis, attained, numeric(1))
-d_y_curve <- as.numeric(d_target(y_curve))
-d_s_curve <- as.numeric(d_sensitivity(abs(slope_x1(x2_axis))))
+d_y_curve <- as.numeric(predict(d_target, y_curve))
+d_s_curve <- as.numeric(predict(d_sensitivity, abs(slope_x1(x2_axis))))
 d_curve <- sqrt(d_y_curve * d_s_curve)
 
 png(figures_path("desirability.png"), width = 900, height = 450)
