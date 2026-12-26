@@ -17,7 +17,7 @@
 #                   seed 101 chosen here so reruns are reproducible)
 #
 # Traceability: question -> design -> data lives in
-# experiments/semester-project/README.md and docs/project/experiment-plan.md.
+# src/semester-project/README.md and docs/project/experiment-plan.md.
 
 source("src/utils/paths.R")
 source("src/utils/design_helpers.R")
