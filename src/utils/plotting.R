@@ -17,9 +17,9 @@
 residual_panel <- function(model, data = NULL, unit = NULL) {
   op <- graphics::par(mfrow = c(2, 2))
   on.exit(graphics::par(op))
-  stats::plot(model, which = 1)
-  stats::plot(model, which = 2)
-  stats::plot(model, which = 3)
+  graphics::plot(model, which = 1)
+  graphics::plot(model, which = 2)
+  graphics::plot(model, which = 3)
 
   r <- stats::residuals(model)
   if (!is.null(data) && !is.null(unit)) {
