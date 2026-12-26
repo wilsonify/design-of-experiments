@@ -18,8 +18,8 @@ result → report.
 ## Reproduce
 
 ```sh
-Rscript experiments/semester-project/scripts/desirability.R
-Rscript -e "rmarkdown::render('experiments/semester-project/scripts/semester_project_twilson.Rmd')"
+Rscript src/semester-project/scripts/desirability.R
+Rscript -e "rmarkdown::render('src/semester-project/scripts/semester_project_twilson.Rmd', output_dir = 'src/semester-project/results')"
 ```
 
 Run from the repository root. The Rmd resolves its figures relative to its own
@@ -45,6 +45,6 @@ working-directory independent, and it resolves its data through
 
 * `scripts/` — analysis source only.
 * `results/` — rendered outputs of those scripts (PDF committed via the
-  `.gitignore` negation `!experiments/**/results/*.pdf`).
+  `.gitignore` negation `!src/**/results/*.pdf`).
 * Figures the experiment produces live in `reports/figures/`, not beside the
   script.
