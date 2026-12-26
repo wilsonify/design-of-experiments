@@ -16,6 +16,12 @@ jobs:
         with:
           use-public-rspm: true
 
+      # mixexp and Vdgraph are archived on CRAN; install their maintained
+      # R-universe builds so pak can resolve DESCRIPTION Imports.
+      - name: Add R-universe repositories for archived packages
+        run: |
+          echo 'options(repos = c(sjvrensburg = "https://sjvrensburg.r-universe.dev", renova = "https://renova-r.r-universe.dev", getOption("repos")))' >> ~/.Rprofile
+
       # Reads DESCRIPTION: Imports are installed for the checks to run.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
@@ -45,6 +51,12 @@ jobs:
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
+
+      # mixexp and Vdgraph are archived on CRAN; install their maintained
+      # R-universe builds so pak can resolve DESCRIPTION Imports.
+      - name: Add R-universe repositories for archived packages
+        run: |
+          echo 'options(repos = c(sjvrensburg = "https://sjvrensburg.r-universe.dev", renova = "https://renova-r.r-universe.dev", getOption("repos")))' >> ~/.Rprofile
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
