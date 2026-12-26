@@ -17,8 +17,21 @@
 # the design region, and both publish their answer as a CSV under results/ so the
 # report and tests/checks.R read numbers instead of a picture.
 
-source("src/utils/paths.R")
-source("src/utils/design_helpers.R")
+script_root <- local({
+  root <- normalizePath(getwd(), winslash = "/")
+  repeat {
+    if (file.exists(file.path(root, "design_of_experiments.Rproj")) ||
+        dir.exists(file.path(root, ".git"))) {
+      break
+    }
+    parent <- dirname(root)
+    if (identical(parent, root)) stop("Cannot locate repository root")
+    root <- parent
+  }
+  root
+})
+source(file.path(script_root, "src/utils/paths.R"))
+source(file.path(script_root, "src/utils/design_helpers.R"))
 
 library(rsm)
 library(desirability)
