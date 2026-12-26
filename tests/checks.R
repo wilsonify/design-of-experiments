@@ -114,7 +114,7 @@ check("examples write the same plan bytes as the generator",
 cat("\n[4/4] the experiment regenerates its results\n")
 
 figures <- c("reports/figures/desirability.png", "reports/figures/surface.png")
-res <- run_r("experiments/semester-project/scripts/desirability.R")
+res <- run_r("src/semester-project/scripts/desirability.R")
 check("desirability.R runs", res$status == 0L,
       paste(utils::tail(res$output, 3), collapse = " | "))
 
@@ -128,7 +128,7 @@ for (fig in figures) {
 # The published optima are checked against the brief's own requirements, not
 # against hardcoded numbers: the report reads these files, so a check that simply
 # repeated its constants would prove nothing.
-optimum_path <- "experiments/semester-project/results/desirability_optimum.csv"
+optimum_path <- "src/semester-project/results/desirability_optimum.csv"
 region <- 2^0.5
 if (file.exists(optimum_path)) {
   optimum <- utils::read.csv(optimum_path)
@@ -148,7 +148,7 @@ if (file.exists(optimum_path)) {
         paste("missing", optimum_path))
 }
 
-conversion_path <- "experiments/semester-project/results/conversion_optimum.csv"
+conversion_path <- "src/semester-project/results/conversion_optimum.csv"
 if (file.exists(conversion_path)) {
   optimum3 <- utils::read.csv(conversion_path)
   check("problem 3: activity respects the 55-60 constraint",
