@@ -15,7 +15,7 @@ separately. See [`qa-report.md`](qa-report.md) for the latest QA pass.
 
 | Check | Why it exists |
 |-------|---------------|
-| Every living `.R`/`.Rmd` in `src/` and `experiments/` parses | Catches parse errors without executing anything. The examples had two (`library(mixexp}`, `library{daewr}`) that shipped unnoticed. |
+| Every living `.R`/`.Rmd` in `src/` parses | Catches parse errors without executing anything. The examples had two (`library(mixexp}`, `library{daewr}`) that shipped unnoticed. |
 | `generate_plans.R` twice → identical bytes | A design that changes on re-run is not reproducible. Catches a missing or dropped `set_design_seed()`. |
 | `Chapter2.R`–`Chapter4.R` → identical plan bytes | The README claimed the examples and the design unit produce identical artifacts. This makes it true and keeps it true. |
 | `desirability.R` regenerates both figures, and the optimum matches the value quoted in the report | The report's headline result used to be a committed PNG with no code in the repo behind it. |
