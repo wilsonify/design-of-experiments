@@ -16,7 +16,7 @@ source("src/utils/plotting.R")
 load_doe_packages(attach = TRUE)
 
 # Every calculation below is seeded; the same seed is recorded in
-# experiments/semester-project/scripts/desirability.R.
+# src/semester-project/scripts/desirability.R.
 set.seed(5309)
 ```
 
@@ -38,11 +38,11 @@ equation <- function(model, terms) {
 # scripts/desirability.R. It is run here so that a clean checkout renders without
 # a manual "run this other script first" step; the report only reads its numbers.
 invisible(utils::capture.output(
-  source(repo_path("experiments", "semester-project", "scripts", "desirability.R"))
+  source(repo_path("src", "semester-project", "scripts", "desirability.R"))
 ))
-filtration_optimum <- read.csv(repo_path("experiments", "semester-project",
+filtration_optimum <- read.csv(repo_path("src", "semester-project",
                                          "results", "desirability_optimum.csv"))
-conversion_optimum <- read.csv(repo_path("experiments", "semester-project",
+conversion_optimum <- read.csv(repo_path("src", "semester-project",
                                          "results", "conversion_optimum.csv"))
 ```
 
