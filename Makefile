@@ -23,11 +23,11 @@ plans:
 
 ## figures — regenerate the experiment's figures and optimum
 figures:
-	$(R) experiments/semester-project/scripts/desirability.R
+	$(R) src/semester-project/scripts/desirability.R
 
 ## report — render the semester-project PDF (needs pandoc + LaTeX)
 report: figures
-	$(R) -e "rmarkdown::render('experiments/semester-project/scripts/semester_project_twilson.Rmd')"
+	$(R) -e "dir.create('src/semester-project/results', recursive = TRUE, showWarnings = FALSE); rmarkdown::render('src/semester-project/scripts/semester_project_twilson.Rmd', output_dir = 'src/semester-project/results')"
 
 ## check — parse, plan stability, example agreement, figure regeneration
 check:
