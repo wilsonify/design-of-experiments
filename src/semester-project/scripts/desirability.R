@@ -28,6 +28,8 @@ set_design_seed(SEED)
 
 results_dir <- repo_path("src", "semester-project", "results")
 if (!dir.exists(results_dir)) dir.create(results_dir, recursive = TRUE)
+figures_dir <- figures_path()
+if (!dir.exists(figures_dir)) dir.create(figures_dir, recursive = TRUE)
 
 # rsm names coefficients after the expanded terms. Look each one up by name, with
 # a positional fallback, so a naming change cannot silently read the wrong
