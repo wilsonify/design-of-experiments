@@ -56,7 +56,7 @@ Rplots.pdf
 # ...except curated course materials and experiment reports
 !archive/course/deliverables/*.pdf
 !archive/course/deliverables/*.docx
-!experiments/**/results/*.pdf
+!src/**/results/*.pdf
 !reports/**/*.pdf
 
 .freebuff/
