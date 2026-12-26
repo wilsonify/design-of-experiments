@@ -70,4 +70,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: semester-project-report
-          path: experiments/semester-project/results/semester_project_twilson.pdf
+          path: src/semester-project/results/semester_project_twilson.pdf
