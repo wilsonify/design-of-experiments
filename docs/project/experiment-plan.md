@@ -6,11 +6,10 @@ how to rerun them.
 ## Layout contract
 
 ```
-src/            living code (see src/README.md): design/, examples/, utils/
+src/            living code (see src/README.md): design/, examples/, semester-project/, utils/
 data/raw/       source datasets as received (never edited)
 data/external/  third-party format inputs (JMP files, byte-identical to raw/)
 data/interim/   generated artifacts — reproducible, may be regenerated
-experiments/    one directory per experiment: scripts/ + results/
 reports/        figures/ (and tables/) shared across experiments
 notebooks/      exploratory notebooks (not authoritative)
 docs/           this charter
@@ -43,7 +42,7 @@ hand and the examples cannot silently diverge from the unit.
 
 | Experiment | Question / brief | Design | Analysis | Result |
 |------------|------------------|--------|----------|--------|
-| Semester project: multi-response desirability optimisation | `archive/course/deliverables/STAT 5309 SP19 SEMESTER PROJECT_1.docx` | two-level factorials, a rotatable CCD, and response-surface / desirability methods (methods drawn from `src/examples/Chapter3.R` and `Chapter10.R`) | `experiments/semester-project/scripts/desirability.R` (optimisation) and `semester_project_twilson.Rmd` (report) | `experiments/semester-project/results/semester_project_twilson.pdf`, figures regenerated into `reports/figures/` |
+| Semester project: multi-response desirability optimisation | `archive/course/deliverables/STAT 5309 SP19 SEMESTER PROJECT_1.docx` | two-level factorials, a rotatable CCD, and response-surface / desirability methods (methods drawn from `src/examples/Chapter3.R` and `Chapter10.R`) | `src/semester-project/scripts/desirability.R` (optimisation) and `semester_project_twilson.Rmd` (report) | `src/semester-project/results/semester_project_twilson.pdf`, figures regenerated into `reports/figures/` |
 
 The four problems in the brief are analysed from the datasets in `data/raw/`:
 
