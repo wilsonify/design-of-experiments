@@ -336,9 +336,23 @@ def test_process_directory_is_idempotent(tmp_path):
 def test_main_reports_corpus_size(capsys, monkeypatch, tmp_path):
     paragraphs = "1. Introduction\n" + "response surface analysis text. " * 500
     (tmp_path / "raw.txt").write_text(paragraphs, encoding="utf-8")
+    monkeypatch.setattr(sp, "ALLOWED_ROOT", str(tmp_path))
     monkeypatch.setattr("sys.argv", ["summarize_pdfs.py", str(tmp_path)])
     sp.main()
     assert "Processed 1 files with raw.txt" in capsys.readouterr().out
+
+
+def test_main_rejects_targets_outside_allowed_root(capsys, monkeypatch, tmp_path):
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    allowed = tmp_path / "allowed"
+    allowed.mkdir()
+    monkeypatch.setattr(sp, "ALLOWED_ROOT", str(allowed))
+    monkeypatch.setattr("sys.argv", ["summarize_pdfs.py", str(outside)])
+    with pytest.raises(SystemExit) as exc:
+        sp.main()
+    assert exc.value.code == 2
+    assert "outside the allowed root" in capsys.readouterr().err
 
 
 # --------------------------------------------------------------------------- #

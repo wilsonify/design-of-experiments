@@ -10,9 +10,9 @@ jobs:
     name: checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@929c772977a3a13c8733b363bf5a2f685c25dd91 # v2.9.0
         with:
           use-public-rspm: true
 
@@ -23,7 +23,7 @@ jobs:
           echo 'options(repos = c(sjvrensburg = "https://sjvrensburg.r-universe.dev", renova = "https://renova-r.r-universe.dev", getOption("repos")))' >> ~/.Rprofile
 
       # Reads DESCRIPTION: Imports are installed for the checks to run.
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@929c772977a3a13c8733b363bf5a2f685c25dd91 # v2.9.0
         with:
           dependencies: '"hard"'
           extra-packages: any::renv
@@ -44,11 +44,11 @@ jobs:
     runs-on: ubuntu-latest
     # Separate job: rendering needs pandoc + LaTeX, which the checks do not.
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-pandoc@929c772977a3a13c8733b363bf5a2f685c25dd91 # v2.9.0
 
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@929c772977a3a13c8733b363bf5a2f685c25dd91 # v2.9.0
         with:
           use-public-rspm: true
 
@@ -58,17 +58,17 @@ jobs:
         run: |
           echo 'options(repos = c(sjvrensburg = "https://sjvrensburg.r-universe.dev", renova = "https://renova-r.r-universe.dev", getOption("repos")))' >> ~/.Rprofile
 
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@929c772977a3a13c8733b363bf5a2f685c25dd91 # v2.9.0
         with:
           dependencies: '"hard"'
           extra-packages: any::rmarkdown
 
-      - uses: r-lib/actions/setup-tinytex@v2
+      - uses: r-lib/actions/setup-tinytex@929c772977a3a13c8733b363bf5a2f685c25dd91 # v2.9.0
 
       - name: Render the semester-project report
         run: make report
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: semester-project-report
           path: src/semester-project/results/semester_project_twilson.pdf

@@ -25,10 +25,11 @@ import sys
 # Resolve the reference/archive trees from the repository root so the tooling
 # is portable and does not depend on the caller's working directory.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from doe_paths import default_targets  # noqa: E402
+from doe_paths import ROOT as DOE_ROOT, default_targets  # noqa: E402
 
 RAW_FILENAME = "raw.txt"
 SUMMARY_FILENAME = "summary.md"
+ALLOWED_ROOT = DOE_ROOT
 
 MIN_SIZE_FOR_SUMMARY = 10_000        # only summarize raw.txt > 10 KB
 MAX_KEY_CONCEPTS_WORDS = 200         # ~200 words for the Key Concepts section
@@ -454,10 +455,24 @@ def _collect_results(results: list[tuple[str, int, str]], target: str) -> None:
             _record_result(results, root)
 
 
+def _resolve_target(target: str) -> str:
+    """Resolve a CLI target and reject paths outside the allowed root."""
+    root = os.path.realpath(ALLOWED_ROOT)
+    resolved = os.path.realpath(target)
+    if os.path.commonpath([root, resolved]) != root:
+        raise ValueError(f"target is outside the allowed root: {target}")
+    return resolved
+
+
 def main():
     """Walk the reference and archive trees and summarize every raw.txt."""
     # Allow targeting specific directories; default to the whole corpus.
-    targets = sys.argv[1:] if len(sys.argv) > 1 else default_targets()
+    raw_targets = sys.argv[1:] if len(sys.argv) > 1 else default_targets()
+    try:
+        targets = [_resolve_target(target) for target in raw_targets]
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        raise SystemExit(2) from exc
 
     results: list[tuple[str, int, str]] = []
     for target in targets:
