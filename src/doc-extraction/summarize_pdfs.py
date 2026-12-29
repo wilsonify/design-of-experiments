@@ -455,28 +455,36 @@ def _collect_results(results: list[tuple[str, int, str]], target: str) -> None:
             _record_result(results, root)
 
 
-def _resolve_target(target: str) -> str:
-    """Resolve a CLI target and reject paths outside the allowed root."""
-    root = os.path.realpath(ALLOWED_ROOT)
-    resolved = os.path.realpath(target)
-    if os.path.commonpath([root, resolved]) != root:
-        raise ValueError(f"target is outside the allowed root: {target}")
-    return resolved
-
-
 def main():
     """Walk the reference and archive trees and summarize every raw.txt."""
     # Allow targeting specific directories; default to the whole corpus.
-    raw_targets = sys.argv[1:] if len(sys.argv) > 1 else default_targets()
-    try:
-        targets = [_resolve_target(target) for target in raw_targets]
-    except ValueError as exc:
-        print(exc, file=sys.stderr)
-        raise SystemExit(2) from exc
+    explicit = len(sys.argv) > 1
+    raw_targets = sys.argv[1:] if explicit else default_targets()
+    root = os.path.realpath(ALLOWED_ROOT)
+    resolved_targets = []
+    for target in raw_targets:
+        resolved = os.path.realpath(target)
+        if os.path.commonpath([root, resolved]) != root:
+            print(f"target is outside the allowed root: {target}", file=sys.stderr)
+            raise SystemExit(2)
+        resolved_targets.append(resolved)
 
+    # Enumerate directories from trusted roots; never pass a CLI path directly
+    # to the filesystem APIs. Explicit targets only filter those directories.
+    scan_roots = [root] if explicit else resolved_targets
     results: list[tuple[str, int, str]] = []
-    for target in targets:
-        _collect_results(results, target)
+    for scan_root in scan_roots:
+        for dirpath, dirs, files in os.walk(scan_root):
+            dirs[:] = [d for d in dirs if d != '.git']
+            if RAW_FILENAME not in files:
+                continue
+            real_dir = os.path.realpath(dirpath)
+            if explicit and not any(
+                real_dir == target or real_dir.startswith(target + os.sep)
+                for target in resolved_targets
+            ):
+                continue
+            _record_result(results, real_dir)
 
     # Print results sorted by file size (largest first)
     print(f"Processed {len(results)} files with raw.txt\n")
